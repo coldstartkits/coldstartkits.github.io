@@ -21,6 +21,12 @@
           "what": "Twenty world geography questions, same shape, with a Britannica source under every answer.",
           "url": "https://coldstartkits.github.io/map-pop-quiz/",
           "added": "2026-12-14"
+        },
+        {
+          "name": "Circuit Pairs",
+          "what": "Flip two tiles that share an edge to match a 6×6 target. Play five boards that get harder, with a move count for each.",
+          "url": "https://coldstartkits.github.io/circuit-pairs/",
+          "added": "2026-12-14"
         }
       ],
       "unit": "game",

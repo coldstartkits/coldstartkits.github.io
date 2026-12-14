@@ -86,6 +86,7 @@ PAGE = """<!doctype html>
 <meta name="twitter:title" content="Cold Start">
 <meta name="twitter:description" content="{description}">
 <meta name="twitter:image" content="{card}">
+<script data-goatcounter="https://coldstartkits.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
   :root {
     color-scheme: light dark;

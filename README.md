@@ -53,7 +53,7 @@ Pages is set to deploy from GitHub Actions, and the deploy job needs the tests, 
 ## What it does not do
 
 - It does not know what is on those pages. A page that answers 200 can still be wrong, and this only notices that it stopped answering.
-- It does not track visits, and there is no analytics on it.
+- It counts page visits with GoatCounter.
 - It does not list anything that is not live yet. There is no "coming soon" here, because a page that promises things is a page that has to be maintained twice.
 
 ## Tests
@@ -63,6 +63,6 @@ python3 -m unittest discover -s tests
 python3 check_links.py
 ```
 
-11 tests, and the link check is a separate step because it needs the network.
+12 tests, and the link check is a separate step because it needs the network.
 
 MIT licence, see `LICENSE`.

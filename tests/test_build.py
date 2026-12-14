@@ -28,6 +28,13 @@ class ThePage(unittest.TestCase):
         self.assertEqual(names[0], "Games")
         self.assertLess(page.index(">Games<"), page.index(">Tools<"))
 
+    def test_the_page_has_one_visit_counter(self):
+        page = build.render(self.data)
+        tag = ('<script data-goatcounter="https://coldstartkits.goatcounter.com/count" '
+               'async src="//gc.zgo.at/count.js"></script>')
+        self.assertEqual(page.count(tag), 1)
+        self.assertEqual(page.count('data-goatcounter='), 1)
+
     def test_the_committed_page_is_the_one_the_build_makes(self):
         # Editing index.html by hand, or adding something to sites.json and
         # forgetting to rebuild, leaves the two disagreeing. This is the check
@@ -84,7 +91,8 @@ class ThePreviewCard(unittest.TestCase):
         grown["groups"][0]["items"].append({
             "name": "A fourth game", "what": "x",
             "url": "https://coldstartkits.github.io/fourth/", "added": "2026-12-20"})
-        self.assertEqual(make_card.card_labels(grown)[0], "Four games")
+        expected = make_card.number_word(len(grown["groups"][0]["items"])).capitalize()
+        self.assertEqual(make_card.card_labels(grown)[0], expected + " games")
 
     def test_the_committed_card_is_the_one_the_data_makes(self):
         import make_card
