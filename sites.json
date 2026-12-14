@@ -2,23 +2,23 @@
   "groups": [
     {
       "name": "Games",
-      "blurb": "Five minutes, no sign-up, nothing to install.",
+      "blurb": "No sign-up, nothing to install.",
       "items": [
         {
           "name": "First Lines",
-          "what": "A daily quiz: three opening lines, name the book.",
+          "what": "One opening line a day from a famous book. Six titles, four guesses, then the answer and a link to the full text.",
           "url": "https://coldstartkits.github.io/first-lines/",
           "added": "2026-12-14"
         },
         {
           "name": "Orbital Pop Quiz",
-          "what": "Name the spacecraft, the mission and the year.",
+          "what": "Twenty questions on the solar system, easy to hard, with a NASA source under every answer.",
           "url": "https://coldstartkits.github.io/orbital-pop-quiz/",
           "added": "2026-12-14"
         },
         {
           "name": "Map Pop Quiz",
-          "what": "Guess the country from its shape.",
+          "what": "Twenty world geography questions, same shape, with a Britannica source under every answer.",
           "url": "https://coldstartkits.github.io/map-pop-quiz/",
           "added": "2026-12-14"
         }
@@ -26,23 +26,23 @@
     },
     {
       "name": "Tools",
-      "blurb": "Small, free, and useful on a bad day at work.",
+      "blurb": "Free, no account, and nothing leaves your browser.",
       "items": [
         {
           "name": "About Page Autopsy",
-          "what": "Paste your About page and see what it says about you.",
+          "what": "Paste an About page and it names what to fix, worst first, quoting the line that proves each, plus what is already working.",
           "url": "https://coldstartkits.github.io/about-page-autopsy/",
           "added": "2026-12-12"
         },
         {
           "name": "Replacement Fund",
-          "what": "What to set aside each month for the gear you will have to replace.",
+          "what": "List your equipment with what it costs to replace, how long it lasts and how old it is, and get the amount to set aside each month, with a dated replacement schedule.",
           "url": "https://coldstartkits.github.io/replacement-fund/",
           "added": "2026-12-13"
         },
         {
           "name": "Your About page, from ten answers",
-          "what": "Ten questions, and the answers become a draft About page.",
+          "what": "Ten questions, one at a time, and your answers become a draft About page you can copy and edit.",
           "url": "https://coldstartkits.github.io/about-page/",
           "added": "2026-12-13"
         }
@@ -54,7 +54,7 @@
       "items": [
         {
           "name": "Before the weather",
-          "what": "A short film.",
+          "what": "A 31-second short film.",
           "url": "https://coldstartkits.github.io/before-the-weather/",
           "added": "2026-12-13"
         }
