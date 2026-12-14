@@ -23,12 +23,26 @@ Put it in the group it belongs to. The order of groups in the file is the order 
 
 `added` is the day the thing went live, and it is shown as "Live since". The build refuses an entry without one, because a list that does not say when things arrived is a list that quietly rots.
 
+## The preview card
+
+`front-door.png` is what a chat or a post shows when someone pastes the link. It is drawn from `sites.json` by `make_card.py`, so the counts on it come from the list: add a game and the card says four, because nobody typed three.
+
+The sentence on the card is `DESCRIPTION` in `build.py`, the same constant the page uses for `og:description` and `twitter:description`. **Change one, change all three**: the card is what people read first, and a card that says one thing above a link that says another is worse than no card.
+
+```
+python3 make_card.py     # redraw the card after changing the list
+```
+
+Pillow is needed for that one script and nothing else; the page itself has no dependencies.
+
 ## What is checked
 
 - Every entry has a name, a line about it, an https URL and an `added` date.
 - No URL appears twice.
 - `index.html` is exactly what `build.py` makes from `sites.json`, so a hand edit or a forgotten rebuild fails the tests.
 - Every URL in the list answers 200, on every push and once a day on a schedule.
+- The committed `front-door.png` is exactly what `make_card.py` draws from `sites.json`, so a stale card fails the build.
+- The description on the page is the agreed sentence, in all three places it appears.
 
 ## What it does not do
 
@@ -43,6 +57,6 @@ python3 -m unittest discover -s tests
 python3 check_links.py
 ```
 
-6 tests, and the link check is a separate step because it needs the network.
+11 tests, and the link check is a separate step because it needs the network.
 
 MIT licence, see `LICENSE`.

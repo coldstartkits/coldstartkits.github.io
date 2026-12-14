@@ -13,6 +13,16 @@ import sys
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+# The one sentence that describes the page. It is printed on the preview card
+# and used for og:description and twitter:description, and the two have to be
+# the same string: the card is what people see first, and a card that says one
+# thing above a link that says another is worse than no card.
+DESCRIPTION = ("Free tools and games for people who make things. "
+               "No accounts, no signup, nothing to install.")
+
+SITE_URL = "https://coldstartkits.github.io/"
+CARD_URL = SITE_URL + "front-door.png"
 DATA = os.path.join(HERE, "sites.json")
 OUT = os.path.join(HERE, "index.html")
 
@@ -60,7 +70,22 @@ PAGE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cold Start</title>
-<meta name="description" content="Everything we have made that you can use right now.">
+<meta name="description" content="{description}">
+<link rel="canonical" href="{site}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cold Start">
+<meta property="og:title" content="Cold Start">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{site}">
+<meta property="og:image" content="{card}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Cold Start page: free tools and games, no accounts.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cold Start">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{card}">
 <style>
   :root {
     color-scheme: light dark;
@@ -150,7 +175,10 @@ def render(data):
         groups.append(GROUP.format(name=html.escape(group["name"]), blurb=blurb, items=items))
     # The stylesheet is full of braces, so the page is assembled by
     # substitution rather than by str.format.
-    return PAGE.replace("{groups}", "\n".join(groups))
+    return (PAGE.replace("{groups}", "\n".join(groups))
+                .replace("{description}", html.escape(DESCRIPTION))
+                .replace("{site}", SITE_URL)
+                .replace("{card}", CARD_URL))
 
 
 def main(argv):

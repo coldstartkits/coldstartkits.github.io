@@ -22,7 +22,10 @@
           "url": "https://coldstartkits.github.io/map-pop-quiz/",
           "added": "2026-12-14"
         }
-      ]
+      ],
+      "unit": "game",
+      "units": "games",
+      "free": false
     },
     {
       "name": "Tools",
@@ -46,7 +49,10 @@
           "url": "https://coldstartkits.github.io/about-page/",
           "added": "2026-12-13"
         }
-      ]
+      ],
+      "unit": "tool",
+      "units": "tools",
+      "free": true
     },
     {
       "name": "Watching",
@@ -58,7 +64,10 @@
           "url": "https://coldstartkits.github.io/before-the-weather/",
           "added": "2026-12-13"
         }
-      ]
+      ],
+      "unit": "film",
+      "units": "films",
+      "free": false
     }
   ]
 }
