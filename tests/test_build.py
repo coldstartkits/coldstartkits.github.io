@@ -48,6 +48,10 @@ class ThePreviewCard(unittest.TestCase):
                 "No accounts, no signup, nothing to install.")
 
     def setUp(self):
+        try:
+            import PIL  # noqa: F401
+        except ImportError:
+            self.skipTest("Pillow is not installed here; the card is checked where it is")
         self.data = build.load()
         self.page = build.render(self.data)
 
