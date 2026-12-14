@@ -35,6 +35,12 @@ python3 make_card.py     # redraw the card after changing the list
 
 Pillow is needed for that one script and nothing else; the page itself has no dependencies.
 
+## How it is published
+
+Pages is set to deploy from GitHub Actions, and the deploy job needs the tests, so a failing test, a dead link or a stale card stops the site going live rather than sitting red beside a published page.
+
+**If a deploy ever has to be undone**: set Settings → Pages → Source back to "Deploy from a branch", branch `main`, folder `/ (root)`, and save. That is the state this repository was in before the change, and it publishes the files straight from the branch with no build.
+
 ## What is checked
 
 - Every entry has a name, a line about it, an https URL and an `added` date.

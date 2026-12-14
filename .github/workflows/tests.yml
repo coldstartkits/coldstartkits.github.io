@@ -8,6 +8,9 @@ on:
     # runs on its own once a day.
     - cron: "17 6 * * *"
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-22.04
@@ -31,3 +34,29 @@ jobs:
       - name: every listed page still answers
         if: matrix.python-version == '3.12'
         run: python check_links.py
+
+  deploy:
+    # The site is the front door to everything else, so it does not go live
+    # from a commit that failed its own checks: this job needs the tests, and
+    # Pages is configured to publish only what this job uploads.
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-22.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: collect the site
+        run: |
+          mkdir -p _site
+          cp index.html front-door.png sites.json _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: publish
+        uses: actions/deploy-pages@v4
