@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold Start</title>
+<meta name="description" content="Everything we have made that you can use right now.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --ink: #14161a;
+    --quiet: #5d6470;
+    --line: #e2e5ea;
+    --paper: #ffffff;
+    --wash: #f6f7f9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #eceef2;
+      --quiet: #9aa2ae;
+      --line: #2a2e35;
+      --paper: #14161a;
+      --wash: #1b1e24;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 34rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  header p { color: var(--quiet); margin: .5rem 0 0; }
+  h1 { font-size: 1.75rem; line-height: 1.15; margin: 0; letter-spacing: -.02em; }
+  h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em;
+       color: var(--quiet); margin: 2.5rem 0 .25rem; }
+  .blurb { color: var(--quiet); margin: 0 0 1rem; font-size: .95rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { border-top: 1px solid var(--line); }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  a.item { display: block; padding: 1rem .25rem; color: inherit; text-decoration: none; }
+  a.item:active { background: var(--wash); }
+  @media (hover: hover) { a.item:hover { background: var(--wash); } }
+  .name { font-weight: 600; }
+  .what { display: block; color: var(--quiet); font-size: .95rem; margin-top: .15rem; }
+  .since { display: block; color: var(--quiet); font-size: .8rem; margin-top: .35rem; }
+  footer { color: var(--quiet); font-size: .85rem; margin-top: 3rem;
+           border-top: 1px solid var(--line); padding-top: 1rem; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Cold Start</h1>
+    <p>Small things you can use right now. No accounts, nothing to install.</p>
+  </header>
+  <h2>Games</h2>
+  <p class="blurb">Five minutes, no sign-up, nothing to install.</p>
+  <ul>
+    <li><a class="item" href="https://coldstartkits.github.io/first-lines/">
+      <span class="name">First Lines</span>
+      <span class="what">A daily quiz: three opening lines, name the book.</span>
+      <span class="since">Live since 14 December 2026</span>
+    </a></li>
+    <li><a class="item" href="https://coldstartkits.github.io/orbital-pop-quiz/">
+      <span class="name">Orbital Pop Quiz</span>
+      <span class="what">Name the spacecraft, the mission and the year.</span>
+      <span class="since">Live since 14 December 2026</span>
+    </a></li>
+    <li><a class="item" href="https://coldstartkits.github.io/map-pop-quiz/">
+      <span class="name">Map Pop Quiz</span>
+      <span class="what">Guess the country from its shape.</span>
+      <span class="since">Live since 14 December 2026</span>
+    </a></li>
+  </ul>
+  <h2>Tools</h2>
+  <p class="blurb">Small, free, and useful on a bad day at work.</p>
+  <ul>
+    <li><a class="item" href="https://coldstartkits.github.io/about-page-autopsy/">
+      <span class="name">About Page Autopsy</span>
+      <span class="what">Paste your About page and see what it says about you.</span>
+      <span class="since">Live since 12 December 2026</span>
+    </a></li>
+    <li><a class="item" href="https://coldstartkits.github.io/replacement-fund/">
+      <span class="name">Replacement Fund</span>
+      <span class="what">What to set aside each month for the gear you will have to replace.</span>
+      <span class="since">Live since 13 December 2026</span>
+    </a></li>
+    <li><a class="item" href="https://coldstartkits.github.io/about-page/">
+      <span class="name">Your About page, from ten answers</span>
+      <span class="what">Ten questions, and the answers become a draft About page.</span>
+      <span class="since">Live since 13 December 2026</span>
+    </a></li>
+  </ul>
+  <h2>Watching</h2>
+  <ul>
+    <li><a class="item" href="https://coldstartkits.github.io/before-the-weather/">
+      <span class="name">Before the weather</span>
+      <span class="what">A short film.</span>
+      <span class="since">Live since 13 December 2026</span>
+    </a></li>
+  </ul>
+  <footer>
+    <p>Everything here is free. Built from <a href="https://github.com/coldstartkits/coldstartkits.github.io/blob/main/sites.json">one list</a>.</p>
+  </footer>
+</main>
+</body>
+</html>

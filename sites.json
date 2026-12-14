@@ -1,0 +1,64 @@
+{
+  "groups": [
+    {
+      "name": "Games",
+      "blurb": "Five minutes, no sign-up, nothing to install.",
+      "items": [
+        {
+          "name": "First Lines",
+          "what": "A daily quiz: three opening lines, name the book.",
+          "url": "https://coldstartkits.github.io/first-lines/",
+          "added": "2026-12-14"
+        },
+        {
+          "name": "Orbital Pop Quiz",
+          "what": "Name the spacecraft, the mission and the year.",
+          "url": "https://coldstartkits.github.io/orbital-pop-quiz/",
+          "added": "2026-12-14"
+        },
+        {
+          "name": "Map Pop Quiz",
+          "what": "Guess the country from its shape.",
+          "url": "https://coldstartkits.github.io/map-pop-quiz/",
+          "added": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "name": "Tools",
+      "blurb": "Small, free, and useful on a bad day at work.",
+      "items": [
+        {
+          "name": "About Page Autopsy",
+          "what": "Paste your About page and see what it says about you.",
+          "url": "https://coldstartkits.github.io/about-page-autopsy/",
+          "added": "2026-12-12"
+        },
+        {
+          "name": "Replacement Fund",
+          "what": "What to set aside each month for the gear you will have to replace.",
+          "url": "https://coldstartkits.github.io/replacement-fund/",
+          "added": "2026-12-13"
+        },
+        {
+          "name": "Your About page, from ten answers",
+          "what": "Ten questions, and the answers become a draft About page.",
+          "url": "https://coldstartkits.github.io/about-page/",
+          "added": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "name": "Watching",
+      "blurb": "",
+      "items": [
+        {
+          "name": "Before the weather",
+          "what": "A short film.",
+          "url": "https://coldstartkits.github.io/before-the-weather/",
+          "added": "2026-12-13"
+        }
+      ]
+    }
+  ]
+}

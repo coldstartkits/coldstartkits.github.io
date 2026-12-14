@@ -1,0 +1,48 @@
+# coldstartkits.github.io
+
+![tests](https://github.com/coldstartkits/coldstartkits.github.io/actions/workflows/tests.yml/badge.svg)
+
+The front door: one page listing everything we have made that is live, with a line about each and a link to it.
+
+It exists because each game and tool sits at its own subpath and nothing sat at the root, so someone who found one of them had nowhere to go to see the rest.
+
+## Adding something
+
+Edit `sites.json` and run `python3 build.py`. One entry, four fields:
+
+```json
+{
+  "name": "First Lines",
+  "what": "A daily quiz: three opening lines, name the book.",
+  "url": "https://coldstartkits.github.io/first-lines/",
+  "added": "2026-12-14"
+}
+```
+
+Put it in the group it belongs to. The order of groups in the file is the order on the page, and the games come first because that is why most people arrive.
+
+`added` is the day the thing went live, and it is shown as "Live since". The build refuses an entry without one, because a list that does not say when things arrived is a list that quietly rots.
+
+## What is checked
+
+- Every entry has a name, a line about it, an https URL and an `added` date.
+- No URL appears twice.
+- `index.html` is exactly what `build.py` makes from `sites.json`, so a hand edit or a forgotten rebuild fails the tests.
+- Every URL in the list answers 200, on every push and once a day on a schedule.
+
+## What it does not do
+
+- It does not know what is on those pages. A page that answers 200 can still be wrong, and this only notices that it stopped answering.
+- It does not track visits, and there is no analytics on it.
+- It does not list anything that is not live yet. There is no "coming soon" here, because a page that promises things is a page that has to be maintained twice.
+
+## Tests
+
+```
+python3 -m unittest discover -s tests
+python3 check_links.py
+```
+
+6 tests, and the link check is a separate step because it needs the network.
+
+MIT licence, see `LICENSE`.
