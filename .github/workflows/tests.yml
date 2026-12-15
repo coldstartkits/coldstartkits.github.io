@@ -34,6 +34,9 @@ jobs:
       - name: every listed page still answers
         if: matrix.python-version == '3.12'
         run: python check_links.py
+      - name: every listed page can be found properly
+        if: matrix.python-version == '3.12'
+        run: python check_metadata.py
 
   deploy:
     # The site is the front door to everything else, so it does not go live
