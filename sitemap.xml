@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Every page the front door lists, plus the front door itself.
+     The date is the day each page went live, taken from sites.json,
+     which build.py refuses to accept without one. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://coldstartkits.github.io/</loc>
@@ -33,11 +36,11 @@
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>
-    <loc>https://coldstartkits.github.io/before-the-weather/</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
     <loc>https://coldstartkits.github.io/quote-checker/</loc>
     <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://coldstartkits.github.io/before-the-weather/</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
 </urlset>
