@@ -35,7 +35,7 @@
     },
     {
       "name": "Tools",
-      "blurb": "Free, no account, and nothing leaves your browser.",
+      "blurb": "Free, no account. Tool inputs stay in your browser.",
       "items": [
         {
           "name": "About Page Autopsy",
@@ -54,6 +54,12 @@
           "what": "Ten questions, one at a time, and your answers become a draft About page you can copy and edit.",
           "url": "https://coldstartkits.github.io/about-page/",
           "added": "2026-12-13"
+        },
+        {
+          "name": "Quote Checker",
+          "what": "Enter the hours you think a job takes, your day rate and your costs, and get the price to quote, what it pays you an hour once revisions and admin are counted, and the paragraph for the proposal.",
+          "url": "https://coldstartkits.github.io/quote-checker/",
+          "added": "2026-12-15"
         }
       ],
       "unit": "tool",
