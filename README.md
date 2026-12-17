@@ -6,6 +6,10 @@ The front door: one page listing everything we have made that is live, with a li
 
 It exists because each game and tool sits at its own subpath and nothing sat at the root, so someone who found one of them had nowhere to go to see the rest.
 
+## Status
+
+Paused since 16 December 2026. The work on this account moved to the YouTube channel and the games, so nothing new is being added here for now. Everything listed stays up, the tests stay green, and the page keeps working. If you are reading this in a quiet month, that is why, and it is not the account having stopped.
+
 ## Adding something
 
 Edit `sites.json` and run `python3 build.py`. One entry, four fields:
