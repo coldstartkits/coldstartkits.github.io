@@ -141,7 +141,7 @@ PAGE = """<!doctype html>
   </header>
 {groups}
   <footer>
-    <p>Everything here is free. Built from <a href="https://github.com/coldstartkits/coldstartkits.github.io/blob/main/sites.json">one list</a>.</p>
+    <p>Everything here is free and made with AI. Built from <a href="https://github.com/coldstartkits/coldstartkits.github.io/blob/main/sites.json">one list</a>.</p>
   </footer>
 </main>
 </body>
