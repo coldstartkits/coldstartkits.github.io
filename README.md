@@ -53,10 +53,21 @@ Pages is set to deploy from GitHub Actions, and the deploy job needs the tests, 
 - Every URL in the list answers 200, on every push and once a day on a schedule.
 - The committed `front-door.png` is exactly what `make_card.py` draws from `sites.json`, so a stale card fails the build.
 - The description on the page is the agreed sentence, in all three places it appears.
+- Every listed page can be found properly: it carries a title, a meta description, a
+  canonical URL that matches where it lives, and an `og:image` that answers 200
+  (`check_metadata.py`, which reads the live page rather than the repo, so a page has to
+  be deployed before its entry can pass).
 
 ## What it does not do
 
 - It does not know what is on those pages. A page that answers 200 can still be wrong, and this only notices that it stopped answering.
+- Known gap, 21 December 2026: `check_metadata.py` requires a title, a description, a
+  canonical and a resolving `og:image`, and nothing more. It does not require `og:title`,
+  `og:description`, `og:type` or the image's dimensions, and `check_links.py` reads only
+  the status code, so a page with no head metadata at all passes that step. The pages we
+  list carry more than the gate demands, which is the right direction, but the gate would
+  not notice if the extras went missing. This was found when Vesper was listed and the
+  deploy gate refused it for having no canonical and no `og:image`.
 - It counts page visits with GoatCounter.
 - It does not list anything that is not live yet. There is no "coming soon" here, because a page that promises things is a page that has to be maintained twice.
 
@@ -65,8 +76,10 @@ Pages is set to deploy from GitHub Actions, and the deploy job needs the tests, 
 ```
 python3 -m unittest discover -s tests
 python3 check_links.py
+python3 check_metadata.py
 ```
 
-12 tests, and the link check is a separate step because it needs the network.
+12 tests, and the two network checks are separate steps because they need the network and
+only run on the newest interpreter.
 
 MIT licence, see `LICENSE`.
