@@ -23,9 +23,13 @@ class ThePage(unittest.TestCase):
                 self.assertIn("Live since %s" % build.pretty_day(item["added"]), page)
 
     def test_games_come_before_tools(self):
+        # The order that matters is games above tools, not which group is first:
+        # a longer game of its own may sit above both.
         page = build.render(self.data)
         names = [group["name"] for group in self.data["groups"]]
-        self.assertEqual(names[0], "Games")
+        self.assertIn("Games", names)
+        self.assertIn("Tools", names)
+        self.assertLess(names.index("Games"), names.index("Tools"))
         self.assertLess(page.index(">Games<"), page.index(">Tools<"))
 
     def test_the_page_has_one_visit_counter(self):
@@ -88,11 +92,13 @@ class ThePreviewCard(unittest.TestCase):
         import copy
         import make_card
         grown = copy.deepcopy(self.data)
-        grown["groups"][0]["items"].append({
+        games = next(g for g in grown["groups"] if g["name"] == "Games")
+        games["items"].append({
             "name": "A fourth game", "what": "x",
             "url": "https://coldstartkits.github.io/fourth/", "added": "2026-12-20"})
-        expected = make_card.number_word(len(grown["groups"][0]["items"])).capitalize()
-        self.assertEqual(make_card.card_labels(grown)[0], expected + " games")
+        expected = make_card.number_word(len(games["items"])).capitalize()
+        index = grown["groups"].index(games)
+        self.assertEqual(make_card.card_labels(grown)[index], expected + " " + games["units"])
 
     def test_the_committed_card_is_the_one_the_data_makes(self):
         import make_card

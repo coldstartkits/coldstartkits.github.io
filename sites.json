@@ -1,6 +1,21 @@
 {
   "groups": [
     {
+      "name": "A longer game",
+      "blurb": "",
+      "items": [
+        {
+          "name": "Vesper",
+          "what": "A walkable game about a flooded station and the record it kept. Three settings, about an hour, and no account.",
+          "url": "https://coldstartkits.github.io/vesper/",
+          "added": "2026-12-21"
+        }
+      ],
+      "unit": "hour-long game",
+      "units": "hour-long games",
+      "free": false
+    },
+    {
       "name": "Games",
       "blurb": "No sign-up, nothing to install.",
       "items": [
